@@ -20,6 +20,7 @@ def load_user(user_id):
     return User(user_id, 'admin')
 
 @app.route('/', methods=['POST', 'GET'])
+@login_required
 def login():
     if request.method == 'POST':
         username = request.form['username']
@@ -58,7 +59,29 @@ def init_db():
 
 init_db()
 
-
+@app.route('/nuova', methods = ['POST', 'GET'])
+def nuova():
+    if request.method == 'POST':
+        partecipanti = request.form['partecipanti'] or None
+        data = request.form['data']
+        ora = request.form['ora']
+        agenzia = request.form['agenzia']
+        categoria = request.form['categoria']
+        titolo = request.form['titolo']
+        operatore = request.form['operatore']
+        conn = sqlite3.connect(db)
+        cursor = conn.cursor()
+        cursor.execute('''
+        INSERT INTO attivita(
+        partecipanti, data, ora, agenzia, categoria, titolo, operatore)
+        values(
+        ?, ?, ?, ?, ?, ?, ?)''', (partecipanti, data, ora, agenzia, categoria, 
+                                  titolo, operatore))
+        conn.commit()
+        conn.close()
+        return render_template("conferma.html", titolo=titolo, data=data, ora=ora)
+    return render_template("nuova.html")
+                    
 
 
 if __name__ == '__main__':

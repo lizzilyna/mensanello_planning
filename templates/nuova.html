@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Nuova</title>
+</head>
+<body>
+    <div class="m-5">
+        <form class="m-5" action="/nuova" method="post">
+            <label for="partecipanti">Partecipanti</label><br>
+            <input type="number" name="partecipanti" min="1"><br>
+            <label for="data">Data</label><br>
+            <input type="date" name="data" required><br>
+            <label for="ora">Ora</label><br>
+            <input type="time" name="ora" required><br>
+            <label for="agenzia">Agenzia</label><br>
+            <input type="text" name="agenzia"><br>
+            <label for="categoria">Categoria</label><br>
+            <select name="categoria" id="categoria" required>
+                    <option value="">Scegli...</option>
+                    <option value="colazione">Colazione</option>
+                    <option value="experience">Experience</option>
+                    <option value="pranzo">Pranzo</option>
+                    <option value="cena">Cena</option>
+                    <option value="evento">Evento</option>
+            </select><br>
+            <label for="titolo">Attività</label><br>
+            <select id="titolo" name="titolo" required>
+                <option value="">Scegli...</option>
+                <option value="Colazione">Colazione</option>
+                <option value="Cooking class">Cooking class</option>
+                <option value="Tour and tasting">Tour and tasting</option>
+                <option value="Degustazione">Degustazione</option>
+                <option value="Pranzo">Pranzo</option>
+                <option value="Pizza Night">Pizza Night</option>
+                <option value="Cena">Cena</option>
+            </select><br>
+            <label for="operator">Operatore</label><br>
+            <input type="text" name="operatore"><br><br>
+            <input type="submit" value="Inserisci!">
+
+        </form>
+    </div>
+</body>
+</html>
