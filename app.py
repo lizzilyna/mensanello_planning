@@ -38,6 +38,28 @@ def login():
 def home():
     return render_template('home.html')
 
+db = 'mensanello.db'
+def init_db():
+    conn = sqlite3.connect(db)
+    cursor = conn.cursor()
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS attivita(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    data TEXT NOT NULL,
+    ora TEXT NOT NULL,
+    agenzia TEXT,
+    categoria TEXT NOT NULL,
+    titolo TEXT NOT NULL,
+    partecipanti INTEGER,
+    operatore TEXT
+    )''')
+    conn.commit()
+    conn.close()
+
+init_db()
+
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
