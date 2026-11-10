@@ -7,8 +7,37 @@
     <title>Document</title>
 </head>
 <body>
-    <div class="m-5">
-        <h1>nn c'è nnt</h1>
+    <h1 class="m-5">Calendario</h1>
+    <div class="table-responsive, m-5">
+        <table class="table table-bordered border-primary">
+            <thead>
+                <th scope="col">Id</th>
+                <th scope="col">Data</th>
+                <th scope="col">Ora</th>
+                <th scope="col">Agenzia</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Attività</th>
+                <th scope="col">Partecipanti</th>
+                <th scope="col">Operatore</th>                
+            </thead>
+            <tbody class="table-group-divider">
+                {% for nuova in attivita %}
+                <tr>
+                    <td>{{ nuova[0] }}</td>
+                    <td>{{ nuova[1] }}</td>
+                    <td>{{ nuova[2] }}</td>
+                    <td>{{ nuova[3] }}</td>
+                    <td>{{ nuova[4] }}</td>
+                    <td>{{ nuova[5] }}</td>
+                    <td>{{ nuova[6] }}</td>
+                    <td>{{ nuova[7] }}</td>
+                                                        
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+
     </div>
 </body>
 </html>

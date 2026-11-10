@@ -79,8 +79,17 @@ def nuova():
                                   titolo, operatore))
         conn.commit()
         conn.close()
-        return render_template("conferma.html", titolo=titolo, data=data, ora=ora)
+        return redirect('/calendario')
     return render_template("nuova.html")
+
+@app.route('/calendario')
+def calendario():
+    conn = sqlite3.connect(db)
+    cursor = conn.cursor()
+    cursor.execute('SELECT * from attivita')
+    nuova = cursor.fetchall()
+    conn.close()
+    return render_template('calendario.html', attivita = nuova)
                     
 
 
