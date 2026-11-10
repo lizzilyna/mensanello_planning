@@ -20,7 +20,7 @@ def load_user(user_id):
     return User(user_id, 'admin')
 
 @app.route('/', methods=['POST', 'GET'])
-@login_required
+# @login_required
 def login():
     if request.method == 'POST':
         username = request.form['username']
