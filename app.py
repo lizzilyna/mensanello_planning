@@ -42,17 +42,28 @@ def home():
 db = 'mensanello.db'
 def init_db():
     conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS attivita(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     data TEXT NOT NULL,
-    ora TEXT NOT NULL,
+    sezione TEXT NOT NULL,
+    ora TEXT,
+    esperienza TEXT,
+    nome_camera TEXT,
+    adulti INTEGER,
+    bambini INTEGER,
     agenzia TEXT,
-    categoria TEXT NOT NULL,
-    titolo TEXT NOT NULL,
-    partecipanti INTEGER,
-    operatore TEXT
+    conto TEXT,
+    note TEXT
+    )''')
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS giorni(
+    data TEXT PRIMARY KEY,
+    evento TEXT,
+    pranzo TEXT DEFAULT 'aperto',
+    cena TEXT DEFAULT 'aperto'
     )''')
     conn.commit()
     conn.close()
@@ -60,31 +71,36 @@ def init_db():
 init_db()
 
 @app.route('/nuova', methods = ['POST', 'GET'])
+@login_required
 def nuova():
     if request.method == 'POST':
-        partecipanti = request.form['partecipanti'] or None
         data = request.form['data']
-        ora = request.form['ora']
+        sezione = request.form['sezione']
+        ora = request.form['ora'] or None
+        esperienza = request.form ['esperienza'] or None
+        nome_camera = request.form ['nome_camera'] or None
+        adulti = request.form ['adulti'] or None
+        bambini = request.form ['bambini'] or None
         agenzia = request.form['agenzia']
-        categoria = request.form['categoria']
-        titolo = request.form['titolo']
-        operatore = request.form['operatore']
+        conto = request.form ['conto'] or None
+        note = request.form ['note'] or None
         conn = sqlite3.connect(db)
         cursor = conn.cursor()
         cursor.execute('''
         INSERT INTO attivita(
-        partecipanti, data, ora, agenzia, categoria, titolo, operatore)
+        data, sezione, ora, esperienza, nome_camera, adulti, bambini, agenzia, conto, note)
         values(
-        ?, ?, ?, ?, ?, ?, ?)''', (partecipanti, data, ora, agenzia, categoria, 
-                                  titolo, operatore))
+        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (data, sezione, ora, esperienza, nome_camera, adulti, bambini, agenzia, conto, note))
         conn.commit()
         conn.close()
         return redirect('/calendario')
     return render_template("nuova.html")
 
 @app.route('/calendario')
+@login_required
 def calendario():
     conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     cursor.execute('SELECT * from attivita')
     nuova = cursor.fetchall()

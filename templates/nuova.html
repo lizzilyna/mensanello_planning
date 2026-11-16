@@ -9,15 +9,105 @@
 <body>
     <div class="m-5">
         <form class="m-5" action="/nuova" method="post">
-            <label for="partecipanti">Partecipanti</label><br>
-            <input type="number" name="partecipanti" min="1"><br>
             <label for="data">Data</label><br>
             <input type="date" name="data" required><br>
+            
+            <label for="sezione">Sezione</label><br>
+            <select name="sezione" id="sezione" required><br>
+                <option value="">Scegli...</option>
+                <option value="colazione">Colazione</option>
+                <option value="exp_mattina">Experience mattina</option>
+                <option value="pranzo">Pranzo</option>
+                <option value="exp_pomeriggio">Experience pomeriggio</option>
+                <option value="cena">Cena</option>
+            </select><br>
+            
             <label for="ora">Ora</label><br>
             <input type="time" name="ora" required><br>
+            
+            <label for="esperienza">Esperienza</label><br>
+            <input name="esperienza" id="esperienza" list="esperienze"><br>
+            <datalist id="esperienze">
+                <option value="">Scegli...</option>
+                <option value="Tour e tasting">Tour e tasting</option>
+                <option value="Cooking class">Cooking class</option>
+                <option value="Pici class">Pici class</option>
+                <option value="Cookies & Cantucci class">Cookies & Cantucci class</option>
+                <option value="Cooking Pizza & Gelato">Cooking Pizza & Gelato</option>
+                <option value="Truffle hunting">Truffle hunting</option>
+                <option value="Agro-trekking">Agro-trekking</option>
+                <option value="Morning Yoga">Morning Yoga</option>
+                <option value="Sunset Yoga">Sunset Yoga</option>
+                <option value="Aperitivo">Aperitivo</option>
+                <option value="Welcome drink">Welcome drink</option>
+                <option value="Altro">Altro</option>
+            </datalist>
+            
+            <label for="nome_camera">Camera</label><br>
+            <input name="nome_camera" id="nome_camera" list="camere"><br>
+            <datalist id="camere">
+                <option value="Olivastra">
+                <option value="Leccino">
+                <option value="Morchiaio">
+                <option value="Pendolino">
+                <option value="Moraiolo">
+                <option value="Malvasia">
+                <option value="Mammolo">
+                <option value="Canaiolo">
+                <option value="Ciliegiolo">
+                <option value="Sangiovese">
+                <option value="Colorino">
+                <option value="Frantoiano">
+                <option value="Vento camera">
+                <option value="Ponente">
+                <option value="Due Archi">
+                <option value="Vento appartamento">
+                <option value="Casa di Beppe">
+                <option value="Voce del tempo">
+                <option value="Seccatoio">
+                <option value="Granaio">
+                <option value="Nocciola">
+                <option value="Levante">
+                <option value="Zanza">
+                <option value="Pilli">
+                <option value="Pozzo">
+                <option value="Fontediaccia (tutto)">
+                <option value="Bosco · Fontediaccia">
+                <option value="Pazzi · Fontediaccia">
+                <option value="Tramonto · Fontediaccia">
+                <option value="Vecchia Quercia · Fontediaccia">
+                <option value="Esterno">
+            </datalist>
+
+            <label for="adulti">Adulti</label><br>
+            <input type="number" name="adulti" id="adulti" min="0"><br>
+            
+            <label for="bambini">Bambini</label><br>
+            <input type="number" name="bambini" id="bambini" min="0"><br>
+            
             <label for="agenzia">Agenzia</label><br>
-            <input type="text" name="agenzia"><br>
-            <label for="categoria">Categoria</label><br>
+            <input id="agenzia" name="agenzia" list="agenzie"><br>
+            <datalist id="agenzie">
+                <option value="Prestige">
+                <option value="Fabrice">
+                <option value="Casali">
+                <option value="Just in Tuscany">
+                <option value="Holidoit">
+            </datalist>
+
+            <label for="conto">Conto</label><br>
+            <input name="conto" id="conto" list="conti"><br>
+            <datalist id="conti">
+                <option value="BB">
+                <option value="da addebitare">
+                <option value="paga subito">
+                <option value="già pagato">
+                <option value="da fatturare">
+            </datalist>
+            
+            <label for="note">Note</label><br>
+            <textarea name="note" id="note"></textarea><br><br>
+            <!-- <label for="categoria">Categoria</label><br>
             <select name="categoria" id="categoria" required>
                     <option value="">Scegli...</option>
                     <option value="colazione">Colazione</option>
@@ -38,8 +128,8 @@
                 <option value="Cena">Cena</option>
             </select><br>
             <label for="operator">Operatore</label><br>
-            <input type="text" name="operatore"><br><br>
-            <input type="submit" value="Inserisci!">
+            <input type="text" name="operatore"><br><br> -->
+            <input type="submit" value="Salva">
 
         </form>
     </div>
