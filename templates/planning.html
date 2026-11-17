@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Planning</title>
+</head>
+<body>
+   <div class="m-3">
+    <h1>Planning {{ '%02d' % mese}}/{{ anno }}</h1>
+    {% for giorno, sezioni_del_giorno in giorni.items() %}
+    <div class="card mb-3">
+        <div class="card-header fw-bold">{{ giorno }}</div>
+        <div class="card-body p-2">
+        <div class="row g-2">
+            {% for codice, nome in sezioni.items() %}
+            <h2 class="h6 mt-2 mb-1">{{ nome }}</h2>
+            {% for a in sezioni_del_giorno[codice] %}
+            <div class="border rounded p-1 mb-1">
+                {{ a['ora'] or ''}}
+                <strong>{{ a['esperienza'] or '' }}</strong>
+                {{ a['nome_camera'] or '' }}
+                · adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}
+                {% if a['agenzia'] %} · {{ a[agenzia] }}{% endif %}
+                {% if a['conto'] %} · {{ a[conto] }}{% endif %}
+                {% if a['note'] %}<br><small>{{ a['note'] }}</small>{% endif %}
+            </div>
+            {% else %}
+            <div class="text-muted small">—</div>
+            {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+   </div> 
+</body>
+</html>

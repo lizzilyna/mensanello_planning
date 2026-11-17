@@ -3,6 +3,7 @@ from flask_login import LoginManager, UserMixin, login_user, login_required
 from dotenv import load_dotenv
 import os
 import sqlite3
+import calendar
 
 load_dotenv()
 app = Flask(__name__)
@@ -40,6 +41,15 @@ def home():
     return render_template('home.html')
 
 db = 'mensanello.db'
+
+SEZIONI = {
+    'colazione':'Colazione',
+    'exp_mattina':'Experience mattina',
+    'pranzo':'Pranzo',
+    'exp_pomeriggio':'Experience / aperitivi pomeriggio',
+    'cena':'Cena',
+}
+
 def init_db():
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
@@ -77,11 +87,11 @@ def nuova():
         data = request.form['data']
         sezione = request.form['sezione']
         ora = request.form['ora'] or None
-        esperienza = request.form ['esperienza'] or None
+        esperienza = request.form['esperienza'] or None
         nome_camera = request.form ['nome_camera'] or None
         adulti = request.form ['adulti'] or None
         bambini = request.form ['bambini'] or None
-        agenzia = request.form['agenzia']
+        agenzia = request.form['agenzia'] or None
         conto = request.form ['conto'] or None
         note = request.form ['note'] or None
         conn = sqlite3.connect(db)
@@ -102,11 +112,39 @@ def calendario():
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
-    cursor.execute('SELECT * from attivita')
+    cursor.execute('SELECT * from attivita ORDER BY data, ora')
     nuova = cursor.fetchall()
     conn.close()
     return render_template('calendario.html', attivita = nuova)
-                    
+
+@app.route('/planning/<int:anno>/<int:mese>')
+@login_required
+def planning(anno, mese):
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT * FROM attivita WHERE data LIKE ? ORDER BY data, ora',
+        (f'{anno}-{mese:02d}-%',),
+    )
+    righe = cursor.fetchall()
+    conn.close()
+
+    giorni_del_mese = calendar.monthrange(anno, mese)[1]
+    giorni = {}
+    for g in range(1, giorni_del_mese + 1):
+        giorni[g] = {}
+        for sezione in SEZIONI:
+            giorni[g][sezione] = []
+
+    for riga in righe:
+        giorno = int(riga['data'][-2:])
+        giorni[giorno][riga['sezione']].append(riga)
+
+    return render_template(
+        'planning.html',
+        anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI,
+    )
 
 
 if __name__ == '__main__':
