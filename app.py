@@ -1,3 +1,4 @@
+from datetime import date
 from flask import Flask, redirect, render_template, request
 from flask_login import LoginManager, UserMixin, login_user, login_required
 from dotenv import load_dotenv
@@ -49,6 +50,8 @@ SEZIONI = {
     'exp_pomeriggio':'Experience / aperitivi pomeriggio',
     'cena':'Cena',
 }
+
+GIORNI_SETTIMANA = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica']
 
 def init_db():
     conn = sqlite3.connect(db)
@@ -117,6 +120,13 @@ def calendario():
     conn.close()
     return render_template('calendario.html', attivita = nuova)
 
+@app.route('/planning')
+@login_required
+def planning_oggi():
+    oggi = date.today()
+    return redirect(f'/planning/{oggi.year}/{oggi.month}')
+
+
 @app.route('/planning/<int:anno>/<int:mese>')
 @login_required
 def planning(anno, mese):
@@ -128,6 +138,14 @@ def planning(anno, mese):
         (f'{anno}-{mese:02d}-%',),
     )
     righe = cursor.fetchall()
+
+    cursor.execute(
+        'SELECT * FROM giorni WHERE data LIKE ?',
+        (f'{anno}-{mese:02d}-%',)
+    )
+    info_giorni = {}
+    for riga in cursor.fetchall():
+        info_giorni[int(riga['data'][-2:])] = riga
     conn.close()
 
     giorni_del_mese = calendar.monthrange(anno, mese)[1]
@@ -137,14 +155,44 @@ def planning(anno, mese):
         for sezione in SEZIONI:
             giorni[g][sezione] = []
 
+    nomi_giorni = {}
+    for g in range(1, giorni_del_mese + 1):
+        nomi_giorni[g] = GIORNI_SETTIMANA[calendar.weekday(anno, mese, g)]
+
     for riga in righe:
         giorno = int(riga['data'][-2:])
         giorni[giorno][riga['sezione']].append(riga)
 
     return render_template(
         'planning.html',
-        anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI,
+        anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI, info_giorni=info_giorni, nomi_giorni=nomi_giorni
     )
+
+@app.route('/giorno/<data>', methods=['GET', 'POST'])
+@login_required
+def giorno(data):
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    if request.method == 'POST':
+        evento = request.form['evento'] or None
+        pranzo = request.form['pranzo']
+        cena = request.form['cena']
+        cursor.execute('''
+        INSERT INTO giorni(data, evento, pranzo, cena)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(data) DO UPDATE SET
+        evento = excluded.evento,
+        pranzo = excluded.pranzo,
+        cena = excluded.cena
+        ''', (data, evento, pranzo, cena))
+        conn.commit()
+        conn.close()
+        return redirect(f'/planning/{data[:4]}/{int(data[5:7])}')
+    cursor.execute('SELECT * FROM giorni WHERE data = ?', (data,)),
+    info = cursor.fetchone()
+    conn.close()
+    return render_template('giorno.html', data=data, info=info)    
 
 
 if __name__ == '__main__':

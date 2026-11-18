@@ -10,27 +10,38 @@
    <div class="m-3">
     <h1>Planning {{ '%02d' % mese}}/{{ anno }}</h1>
     {% for giorno, sezioni_del_giorno in giorni.items() %}
-    <div class="card mb-3">
-        <div class="card-header fw-bold">{{ giorno }}</div>
+    {% set info = info_giorni.get(giorno) %}
+    <div class="card mb-3 {% if nomi_giorni[giorno] in ('sabato', 'domenica') %}border-dark bg-light{% endif %}">
+        <div class="card-header fw-bold">
+            <a href="/giorno/{{ '%d-%02d-%02d' % (anno, mese, giorno) }}">{{ nomi_giorni[giorno] }} {{ giorno }}</a>
+            {% if info and info['evento'] %} · {{ info['evento'] }}{% endif %} 
+        </div>
         <div class="card-body p-2">
         <div class="row g-2">
             {% for codice, nome in sezioni.items() %}
-            <h2 class="h6 mt-2 mb-1">{{ nome }}</h2>
-            {% for a in sezioni_del_giorno[codice] %}
-            <div class="border rounded p-1 mb-1">
-                {{ a['ora'] or ''}}
-                <strong>{{ a['esperienza'] or '' }}</strong>
-                {{ a['nome_camera'] or '' }}
-                · adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}
-                {% if a['agenzia'] %} · {{ a[agenzia] }}{% endif %}
-                {% if a['conto'] %} · {{ a[conto] }}{% endif %}
-                {% if a['note'] %}<br><small>{{ a['note'] }}</small>{% endif %}
+            <div class="col-12 col-md">
+                <h2 class="h6 mt-2 mb-1">
+                    {{ nome }}
+                    {% if info and codice in ('pranzo', 'cena') and info[codice] != 'aperto' %} 
+                    <span class="badge text-bg-danger">{{ info[codice] }}</span>
+                    {% endif %}
+                </h2>
+                {% for a in sezioni_del_giorno[codice] %}
+                <div class="border rounded p-1 mb-1">
+                    {{ a['ora'] or ''}}
+                    <strong>{{ a['esperienza'] or '' }}</strong>
+                    {{ a['nome_camera'] or '' }}
+                    · adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}
+                    {% if a['agenzia'] %} · {{ a[agenzia] }}{% endif %}
+                    {% if a['conto'] %} · {{ a[conto] }}{% endif %}
+                    {% if a['note'] %}<br><small>{{ a['note'] }}</small>{% endif %}
             </div>
             {% else %}
             <div class="text-muted small">—</div>
             {% endfor %}
             </div>
             {% endfor %}
+        </div>
         </div>
     </div>
     {% endfor %}
