@@ -8,7 +8,12 @@
 </head>
 <body>
    <div class="m-3">
-    <h1>{{ nome_mese|capitalize }} {{ anno }}</h1>
+    
+     <div class="d-flex justify-content-between align-items-center mb-3">
+        <a class="btn btn-outline-secondary" href="/planning/{{ precedente[0] }}/{{ precedente[1] }}">&lt;</a>
+        <h1 class="h3 m-0">{{ nome_mese|capitalize }} {{ anno }}</h1>
+        <a class="btn btn-outline-secondary" href="/planning/{{ successivo[0] }}/{{ successivo[1] }}">&gt;</a>
+    </div>
     {% for giorno, sezioni_del_giorno in giorni.items() %}
     {% set info = info_giorni.get(giorno) %}
     <div class="card mb-3">

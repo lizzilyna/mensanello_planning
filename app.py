@@ -166,10 +166,19 @@ def planning(anno, mese):
         giorno = int(riga['data'][-2:])
         giorni[giorno][riga['sezione']].append(riga)
 
+    if mese == 1:
+        precedente = (anno - 1, 12)
+    else:
+        precedente = (anno, mese -1)
+    if mese == 12:
+        successivo = (anno + 1, 1)
+    else:
+        successivo = (anno, mese +1)
+
     return render_template(
         'planning.html',
         anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI, info_giorni=info_giorni, 
-        nomi_giorni=nomi_giorni, nome_mese=MESI[mese -1],
+        nomi_giorni=nomi_giorni, nome_mese=MESI[mese -1], precedente=precedente, successivo=successivo,
     )
 
 @app.route('/giorno/<data>', methods=['GET', 'POST'])
