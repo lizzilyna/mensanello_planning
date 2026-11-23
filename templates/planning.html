@@ -8,12 +8,12 @@
 </head>
 <body>
    <div class="m-3">
-    <h1>Planning {{ '%02d' % mese}}/{{ anno }}</h1>
+    <h1>{{ nome_mese|capitalize }} {{ anno }}</h1>
     {% for giorno, sezioni_del_giorno in giorni.items() %}
     {% set info = info_giorni.get(giorno) %}
-    <div class="card mb-3 {% if nomi_giorni[giorno] in ('sabato', 'domenica') %}border-dark bg-light{% endif %}">
+    <div class="card mb-3">
         <div class="card-header fw-bold">
-            <a href="/giorno/{{ '%d-%02d-%02d' % (anno, mese, giorno) }}">{{ nomi_giorni[giorno] }} {{ giorno }}</a>
+            <a class= "{% if nomi_giorni[giorno] in ('sabato', 'domenica') %}link-danger{% endif %}" href="/giorno/{{ '%d-%02d-%02d' % (anno, mese, giorno) }}">{{ nomi_giorni[giorno] }} {{ giorno }} {{ nome_mese }}</a>
             {% if info and info['evento'] %} · {{ info['evento'] }}{% endif %} 
         </div>
         <div class="card-body p-2">

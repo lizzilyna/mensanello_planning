@@ -53,6 +53,9 @@ SEZIONI = {
 
 GIORNI_SETTIMANA = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica']
 
+MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
+        'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
+
 def init_db():
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
@@ -165,7 +168,8 @@ def planning(anno, mese):
 
     return render_template(
         'planning.html',
-        anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI, info_giorni=info_giorni, nomi_giorni=nomi_giorni
+        anno=anno, mese=mese, giorni=giorni, sezioni=SEZIONI, info_giorni=info_giorni, 
+        nomi_giorni=nomi_giorni, nome_mese=MESI[mese -1],
     )
 
 @app.route('/giorno/<data>', methods=['GET', 'POST'])
