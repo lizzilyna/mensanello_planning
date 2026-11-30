@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from flask import Flask, redirect, render_template, request
 from flask_login import LoginManager, UserMixin, login_user, login_required
 from dotenv import load_dotenv
@@ -207,6 +207,38 @@ def giorno(data):
     conn.close()
     return render_template('giorno.html', data=data, info=info)    
 
+
+@app.route('/oggi')
+@login_required
+def oggi():
+    return redirect(f'/vista/{date.today().isoformat()}')
+
+@app.route('/vista/<data>')
+@login_required
+def vista(data):
+    giorno = date.fromisoformat(data)
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM attivita WHERE data = ? ORDER BY ora', (data,))
+    righe = cursor.fetchall()
+    cursor.execute('SELECT * FROM giorni WHERE data = ?', (data,))
+    info = cursor.fetchone()
+    conn.close()
+    sezioni_del_giorno = {}
+    for sezione in SEZIONI:
+        sezioni_del_giorno[sezione] = []
+    for riga in righe:
+        sezioni_del_giorno[riga['sezione']].append(riga)
+    ieri = giorno - timedelta(days=1)
+    domani = giorno + timedelta(days=1)
+    titolo = f'{GIORNI_SETTIMANA[giorno.weekday()]}{giorno.day}{MESI[giorno.month -1]}{giorno.year}'    
+    return render_template(
+        'vista.html',
+        data=data, giorno=giorno, titolo=titolo, info=info,
+        sezioni=SEZIONI, sezioni_del_giorno=sezioni_del_giorno,
+        ieri=ieri.isoformat(), domani=domani.isoformat(),
+    )
 
 if __name__ == '__main__':
     app.run(debug=True)
