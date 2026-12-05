@@ -7,6 +7,54 @@
     <title>{{ titolo }}</title>
 </head>
 <body>
-    
+    <nav class="sticky-top bg-body border-bottom p-2 d-flex justify-content-between align-items-center">
+        <a class="btn btn-outline-secondary btn-lg" href="/vista/{{ ieri }}">&lt;</a>
+        <div class="text-center">
+            <div class="fw-bold">{{ titolo }}</div>
+            <a href="/planning/{{ giorno.year }}/{{ giorno.month }}">Mese</a> - 
+            <a href="/oggi">Oggi</a> -
+            <a href="/giorno/{{ data }}">Modifica giorno</a>
+            </div>
+
+        <a class="btn btn-outline-secondary btn-lg" href="/vista/{{ domani }}">&gt;</a>
+    </nav>
+    <div class="p-2">
+        {% if info and info['evento'] %}
+        <div class="alert alert-warning fw-bold">{{ info['evento'] }}</div>
+        {% endif %}
+        {% for codice, nome in sezioni.items() %}
+        {% set attivita = sezioni_del_giorno[codice] %}
+        <div class="card mb-2">
+            <button class="card-header btn text-start fw-bold d-flex justify-content-between"
+                type="button" data-bs-toggle="collapse" data-bs-target="#sez-{{ codice }}">
+                <span>
+                    {{ nome }}
+                    {% if info and codice in ('pranzo', 'cena') and info[codice] != 'aperto' %}
+                    <span class="badge text-bg-danger">{{ info[codice] }}</span>
+                    {% endif %}
+                </span>
+                <span class="badge text-bg-secondary">{{ attivita|length }}</span>
+            </button>
+            <div class="collapse {% if attivita %}show{% endif %}" id="sez-{{ codice }}">
+                <div class="card-body p-2">
+                    {% for a in attivita %}
+                    <div class="border rounded p-2 mb-2">
+                        <div><strong>{{ a['ora'] or '' }} {{ a['esperienza'] or '' }}</strong> 
+                            {{ a['nome_camera'] or '' }}</div>
+                            <div>Adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}</div>
+                            {% if a['agenzia'] %} <div>Agenzia: {{ a['agenzia'] }}</div>{% endif %}
+                            {% if a['conto'] %} <div>Conto: {{ a['conto'] }}</div>{% endif %}
+                            {% if a['note'] %} <div class="small">{{ a['note'] }}</div>{% endif %}
+                    </div>
+
+                    {% else %}
+                    <div class="text-muted small">Nessuna attività</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
