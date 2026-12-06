@@ -266,7 +266,7 @@ def modifica(id):
         sezione = request.form['sezione']
         ora = request.form['ora'] or None
         esperienza = request.form['esperienza'] or None
-        nome_camera = request.form['camera'] or None
+        nome_camera = request.form['nome_camera'] or None
         adulti = request.form['adulti'] or None
         bambini = request.form['bambini'] or None
         agenzia = request.form['agenzia'] or None
