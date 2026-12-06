@@ -1,5 +1,5 @@
 from datetime import date, timedelta
-from flask import Flask, redirect, render_template, request
+from flask import Flask, abort, redirect, render_template, request
 from flask_login import LoginManager, UserMixin, login_user, login_required
 from dotenv import load_dotenv
 import os
@@ -239,6 +239,21 @@ def vista(data):
         sezioni=SEZIONI, sezioni_del_giorno=sezioni_del_giorno,
         ieri=ieri.isoformat(), domani=domani.isoformat(),
     )
+
+@app.route('/elimina/<int:id>', methods=['POST'])
+@login_required
+def elimina(id):
+    conn = sqlite3.connect(db)
+    cursor = conn.cursor()
+    cursor.execute('SELECT data FROM attivita WHERE id = ?', (id,))
+    riga = cursor.fetchone()
+    if riga is None:
+        conn.close()
+        abort(404)
+    cursor.execute('DELETE FROM attivita WHERE id =?', (id,))
+    conn.commit()
+    conn.close()
+    return redirect(f'/vista/{riga[0]}')
 
 if __name__ == '__main__':
     app.run(debug=True)
