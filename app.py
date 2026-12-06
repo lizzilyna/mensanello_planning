@@ -255,5 +255,40 @@ def elimina(id):
     conn.close()
     return redirect(f'/vista/{riga[0]}')
 
+@app.route('/modifica/<int:id>', methods=['GET','POST'])
+@login_required
+def modifica(id):
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    if request.method == 'POST':
+        data = request.form['data']
+        sezione = request.form['sezione']
+        ora = request.form['ora'] or None
+        esperienza = request.form['esperienza'] or None
+        nome_camera = request.form['camera'] or None
+        adulti = request.form['adulti'] or None
+        bambini = request.form['bambini'] or None
+        agenzia = request.form['agenzia'] or None
+        conto = request.form['conto'] or None
+        note = request.form['note'] or None
+        cursor.execute('''
+        UPDATE attivita SET
+        data = ?, sezione = ?, ora = ?, esperienza = ?, nome_camera = ?,
+        adulti = ?, bambini = ?, agenzia = ?, conto = ?, note = ?
+        WHERE id = ?''',
+        (data, sezione, ora, esperienza, nome_camera, adulti, bambini, agenzia,
+        conto, note, id))
+        conn.commit()
+        conn.close()
+        return redirect(f'/vista/{data}')
+    cursor.execute('SELECT * FROM attivita WHERE id = ?', (id,))
+    a = cursor.fetchone()
+    conn.close()
+    if a is None:
+        abort(404)
+    return render_template('modifica.html', a=a, sezioni=SEZIONI)
+
+
 if __name__ == '__main__':
     app.run(debug=True)
