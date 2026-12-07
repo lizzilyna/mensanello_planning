@@ -44,14 +44,16 @@
                             <div>Adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}</div>
                             {% if a['agenzia'] %} <div>Agenzia: {{ a['agenzia'] }}</div>{% endif %}
                             {% if a['conto'] %} <div>Conto: {{ a['conto'] }}</div>{% endif %}
-                            {% if a['note'] %} <div class="small">{{ a['note'] }}</div>{% endif %}
+                            {% if a['note'] %} <div class="small text-muted">{{ a['note'] }}</div>{% endif %}
+
+                            <div class="d-flex gap-2 mt-2">
                             <a class="btn btn-sm btn-outline-secondary mt-2" href="/modifica/{{ a['id'] }}">Modifica</a>
                             <form method="post" action="/elimina/{{ a['id'] }}" 
                             onsubmit="return confirm('Eliminare questa attività?')">
                         <button class="btn btn-sm btn-outline-danger mt-2">Elimina</button>
                     </form>
                     </div>
-
+                </div>
                     {% else %}
                     <div class="text-muted small">Nessuna attività</div>
                     {% endfor %}

@@ -232,7 +232,7 @@ def vista(data):
         sezioni_del_giorno[riga['sezione']].append(riga)
     ieri = giorno - timedelta(days=1)
     domani = giorno + timedelta(days=1)
-    titolo = f'{GIORNI_SETTIMANA[giorno.weekday()]}{giorno.day}{MESI[giorno.month -1]}{giorno.year}'    
+    titolo = f'{GIORNI_SETTIMANA[giorno.weekday()]} {giorno.day} {MESI[giorno.month -1]} {giorno.year}'    
     return render_template(
         'vista.html',
         data=data, giorno=giorno, titolo=titolo, info=info,

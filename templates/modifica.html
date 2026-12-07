@@ -7,15 +7,73 @@
     <title>Modifica</title>
 </head>
 <body>
-    <form class="m-5" method="post">
-        <label for="data">Data</label><br>
-        <input type="date" name="data" id="data" value="{{ a['data'] }}" required><br>
-        <label for="sezione">Sezione</label><br>
-        <select name="sezione" id="sezione" required>
-            {% for codice, nome in sezioni.items() %}
+<div class="container p-3" style="max-width: 480px;" >
+    <h1 class="h4 mb-3">Modifica attività</h1>
+    <form method="post">
+        <div class="row g-2 mb-3">
+            <div class="col-7">
+                <label class="form-label" for="data">Data</label>
+                <input class="form-control" type="date" name="data" id="data" value="{{ a['data'] }}" required>
             
-        </select>
+        </div>
+        <label class="form-label" for="sezione">Sezione</label>
+        <select class="form-select" name="sezione" id="sezione" required>
+            {% for codice, nome in sezioni.items() %}
+            {% if a['sezione'] == codice %}
+            <option value="{{ codice }}" selected>{{ nome }}</option>
+            {% else %}
+            <option value="{{ codice }}">{{ nome }}</option>
+            {% endif %}
+            {% endfor %}
+        </select></div>
+        <div class="mb-3">
+        <label class="form-label" for="ora">Ora</label>
+        <input class="form-control" type="time" name="ora" id="ora" value="{{ a['ora'] or '' }}">
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label" for="esperienza">Esperienza</label>
+        <input class="form-control" type="text" name="esperienza" id="esperienza" list="esperienze" value="{{ a['esperienza'] or '' }}"></div>
+
+        <div class="mb-3">
+        <label class="form-label" for="nome_camera">Camera</label>
+        <input class="form-control" type="text" name="nome_camera" id="nome_camera" list="camere" value="{{ a['nome_camera'] or '' }}"></div>
+        
+       <div class="row g-2 mb-3">
+            <div class="col">
+                <label class="form-label" for="adulti">Adulti</label>
+                <input class="form-control" type="number" name="adulti" id="adulti" min="0" value="{{ a['adulti'] or '' }}">
+            </div>
+            <div class="col">
+                <label class="form-label" for="bambini">Bambini</label>
+                <input class="form-control" type="number" name="bambini" id="bambini" min="0" value="{{ a['bambini'] or '' }}">
+            </div>
+        </div>
+
+               <div class="row g-2 mb-3">
+            <div class="col">
+                <label class="form-label" for="agenzia">Agenzia</label>
+                <input class="form-control" type="text" name="agenzia" id="agenzia" list="agenzie" value="{{ a['agenzia'] or '' }}">
+            </div>
+            <div class="col">
+                <label class="form-label" for="conto">Conto</label>
+                <input class="form-control" type="text" name="conto" id="conto" list="conti" value="{{ a['conto'] or '' }}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label" for="note">Note</label>
+        <textarea class="form-control" name="note" id="note">{{ a['note'] or '' }}</textarea>
+        </div>
+
+        {% include 'liste.html' %}
+
+        <div class="d-flex gap-2">
+        <input type="submit" value="Salva modifiche" class="btn btn-primary">
+        <a href="/vista/{{ a['data'] }}" class="btn btn-outline-secondary">Annulla</a>
+    </div>
 
     </form>
+</div>
 </body>
 </html>
