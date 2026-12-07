@@ -2,3 +2,5 @@
 venv/
 *.db
 __pycache__/
+Planning_2027.xlsx
+*.prima_import
