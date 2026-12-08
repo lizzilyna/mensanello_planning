@@ -12,12 +12,12 @@
    <form method="post">
 
     <div class="mb-3">
-    <label for="evento">Evento del giorno</label><br>
-    <input id="evento" name="evento"
+    <label for="evento" class="form-label">Evento del giorno</label>
+    <input id="evento" name="evento" class="form-control"
         value="{{ info['evento'] if info and info['evento'] else '' }}">
     </div>
     <div class="mb-3">
-    <label for="pranzo">Pranzo</label><br>
+    <label for="pranzo" class="form-label">Pranzo</label>
     <select name="pranzo" id="pranzo" class="form-select">
         {% for stato in ['aperto', 'chiuso', 'stop prenotazioni'] %}
             {% if info and info['pranzo'] == stato %}
@@ -29,7 +29,7 @@
     </select>
     </div>
     <div class="mb-3">    
-    <label for="cena">Cena</label> 
+    <label for="cena" class="form label">Cena</label> 
     <select name="cena" id="cena" class="form-select">
         {% for stato in ['aperto', 'chiuso', 'stop prenotazioni'] %}
             {% if info and info['cena'] == stato %}

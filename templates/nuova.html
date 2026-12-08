@@ -7,72 +7,72 @@
     <title>Nuova</title>
 </head>
 <body>
-    <div class="m-5">
-        <form class="m-5" action="/nuova" method="post">
-            <label for="data">Data</label><br>
-            <input type="date" name="data" required><br>
+<div class="container p-3" style="max-width: 480px;" >
+    <h1 class="h4 mb-3">Nuova attività</h1>
+    <form action="/nuova" method="post" onsubmit="this.querySelector('[type=submit]').disabled = true">
+        <div class="row g-2 mb-3">
+            <div class="col-7">
+                <label class="form-label" for="data">Data</label>
+                <input class="form-control" type="date" name="data" id="data" required>
             
-            <label for="sezione">Sezione</label><br>
-            <select name="sezione" id="sezione" required><br>
-                <option value="">Scegli...</option>
-                <option value="colazione">Colazione</option>
-                <option value="exp_mattina">Experience mattina</option>
-                <option value="pranzo">Pranzo</option>
-                <option value="exp_pomeriggio">Experience pomeriggio</option>
-                <option value="cena">Cena</option>
-            </select><br>
-            
-            <label for="ora">Ora</label><br>
-            <input type="time" name="ora" id="ora"><br>
-            
-            <label for="esperienza">Esperienza</label><br>
-            <input name="esperienza" id="esperienza" list="esperienze"><br>
-                       
-            <label for="nome_camera">Camera</label><br>
-            <input name="nome_camera" id="nome_camera" list="camere"><br>
+        </div>
+        <label class="form-label" for="sezione">Sezione</label>
+        <select class="form-select" name="sezione" id="sezione" required>
+            <option value="">Scegli...</option>
+            <option value="colazione">Colazione</option>
+            <option value="exp_mattina">Experience mattina</option>
+            <option value="pranzo">Pranzo</option>
+            <option value="exp_pomeriggio">Experience pomeriggio</option>
+            <option value="cena">Cena</option>
+        </select></div>
+        <div class="mb-3">
+        <label class="form-label" for="ora">Ora</label>
+        <input class="form-control" type="time" name="ora" id="ora">
+        </div>
 
-            <label for="adulti">Adulti</label><br>
-            <input type="number" name="adulti" id="adulti" min="0"><br>
-            
-            <label for="bambini">Bambini</label><br>
-            <input type="number" name="bambini" id="bambini" min="0"><br>
-            
-            <label for="agenzia">Agenzia</label><br>
-            <input id="agenzia" name="agenzia" list="agenzie"><br>
-          
-            <label for="conto">Conto</label><br>
-            <input name="conto" id="conto" list="conti"><br>
-                      
-            <label for="note">Note</label><br>
-            <textarea name="note" id="note"></textarea><br><br>
-            <!-- <label for="categoria">Categoria</label><br>
-            <select name="categoria" id="categoria" required>
-                    <option value="">Scegli...</option>
-                    <option value="colazione">Colazione</option>
-                    <option value="experience">Experience</option>
-                    <option value="pranzo">Pranzo</option>
-                    <option value="cena">Cena</option>
-                    <option value="evento">Evento</option>
-            </select><br>
-            <label for="titolo">Attività</label><br>
-            <select id="titolo" name="titolo" required>
-                <option value="">Scegli...</option>
-                <option value="Colazione">Colazione</option>
-                <option value="Cooking class">Cooking class</option>
-                <option value="Tour and tasting">Tour and tasting</option>
-                <option value="Degustazione">Degustazione</option>
-                <option value="Pranzo">Pranzo</option>
-                <option value="Pizza Night">Pizza Night</option>
-                <option value="Cena">Cena</option>
-            </select><br>
-            <label for="operator">Operatore</label><br>
-            <input type="text" name="operatore"><br><br> -->
+        <div class="mb-3">
+        <label class="form-label" for="esperienza">Esperienza</label>
+        <input class="form-control" type="text" name="esperienza" id="esperienza" list="esperienze"></div>
 
-            {% include 'liste.html' %}
+        <div class="mb-3">
+        <label class="form-label" for="nome_camera">Camera</label>
+        <input class="form-control" type="text" name="nome_camera" id="nome_camera" list="camere"></div>
+        
+       <div class="row g-2 mb-3">
+            <div class="col">
+                <label class="form-label" for="adulti">Adulti</label>
+                <input class="form-control" type="number" name="adulti" id="adulti" min="0">
+            </div>
+            <div class="col">
+                <label class="form-label" for="bambini">Bambini</label>
+                <input class="form-control" type="number" name="bambini" id="bambini" min="0">
+            </div>
+        </div>
 
-            <input type="submit" value="Salva">
+               <div class="row g-2 mb-3">
+            <div class="col">
+                <label class="form-label" for="agenzia">Agenzia</label>
+                <input class="form-control" type="text" name="agenzia" id="agenzia" list="agenzie">
+            </div>
+            <div class="col">
+                <label class="form-label" for="conto">Conto</label>
+                <input class="form-control" type="text" name="conto" id="conto" list="conti">
+            </div>
+        </div>
 
-        </form>
+        <div class="mb-3">
+        <label class="form-label" for="note">Note</label>
+        <textarea class="form-control" name="note" id="note" rows="4"></textarea>
+        </div>
+
+        {% include 'liste.html' %}
+
+        <div class="d-flex gap-2">
+        <input type="submit" value="Salva modifiche" class="btn btn-primary">
+        <a href="/planning" class="btn btn-outline-secondary">Annulla</a>
     </div>
+
+    </form>
+</div>
 </body>
 </html>

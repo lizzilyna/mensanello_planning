@@ -51,6 +51,14 @@ SEZIONI = {
     'cena':'Cena',
 }
 
+SEZIONI_BREVI = {
+    'colazione': 'Colazione',
+    'exp_mattina': 'Exp mattina',
+    'pranzo': 'Pranzo',
+    'exp_pomeriggio': 'Exp pomeriggio',
+    'cena': 'Cena',
+}
+
 GIORNI_SETTIMANA = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica']
 
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
@@ -121,7 +129,7 @@ def calendario():
     cursor.execute('SELECT * from attivita ORDER BY data, ora')
     nuova = cursor.fetchall()
     conn.close()
-    return render_template('calendario.html', attivita = nuova)
+    return render_template('calendario.html', attivita = nuova, sezioni = SEZIONI_BREVI)
 
 @app.route('/planning')
 @login_required
