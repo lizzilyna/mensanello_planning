@@ -117,7 +117,7 @@ def nuova():
         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (data, sezione, ora, esperienza, nome_camera, adulti, bambini, agenzia, conto, note))
         conn.commit()
         conn.close()
-        return redirect('/calendario')
+        return redirect(f'/vista/{data}')
     return render_template("nuova.html")
 
 @app.route('/calendario')
