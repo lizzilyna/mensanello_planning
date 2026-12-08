@@ -36,10 +36,10 @@
                     {{ a['ora'] or ''}}
                     <strong>{{ a['esperienza'] or '' }}</strong>
                     {{ a['nome_camera'] or '' }}
-                    · adulti {{ a['adulti'] or 0 }}, bambini {{ a['bambini'] or 0 }}
+                    {% if a['ora'] or a['esperienza'] or a['nome_camera'] %} · {% endif %}adulti {{ a['adulti'] or 0 }}{% if a['bambini'] %}, bambini {{ a['bambini'] }}{% endif %}
                     {% if a['agenzia'] %} · {{ a['agenzia'] }}{% endif %}
                     {% if a['conto'] %} · {{ a['conto'] }}{% endif %}
-                    {% if a['note'] %}<br><small>{{ a['note'] }}</small>{% endif %}
+                    {% if a['note'] %}<br><small style="white-space: pre-line;">{{ a['note'] }}</small>{% endif %}
             </div>
             {% else %}
             <div class="text-muted small">—</div>
